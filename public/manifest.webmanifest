@@ -1,0 +1,1 @@
+{"background_color":"#f7f1e1","description":"Demo transit tracker for the Rajshahi area. Sample timetable and simulated positions — not a live feed.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"Rajshahi Transit Tracker (sample-data demo)","short_name":"Rajshahi Transit","start_url":".","theme_color":"#0b5345"}

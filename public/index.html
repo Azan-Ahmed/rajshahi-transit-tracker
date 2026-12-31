@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajshahi Transit Tracker — sample-data demo</title>
+<meta name="description" content="Demo transit tracker for the Rajshahi area. Sample timetable, simulated positions — not a live feed.">
+<meta name="theme-color" content="#0b5345">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to departures</a>
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <p class="kicker">Rajshahi · Natore · Ishwardi · Chapainawabganj</p>
+      <h1>Transit Tracker</h1>
+    </div>
+    <div class="clockbox" aria-live="polite">
+      <span class="clock-label">Simulation clock</span>
+      <span id="simClock" class="clock">--:--</span>
+      <span class="clock-note">60× demo time, not real time</span>
+    </div>
+  </div>
+  <p class="sample-banner" role="note"><strong>Sample data + simulation.</strong>
+    Every timetable, position and delay here is invented demo data — there is no live feed.
+    Verify real services with Bangladesh Railway and local operators before travelling.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="searchH">
+    <h2 id="searchH">Find a journey</h2>
+    <form id="searchForm" class="search-grid">
+      <label>From <input id="fromInput" list="stationList" autocomplete="off" placeholder="e.g. Rajshahi" required></label>
+      <button type="button" id="swapBtn" class="swap" aria-label="Swap from and to">⇄</button>
+      <label>To <input id="toInput" list="stationList" autocomplete="off" placeholder="e.g. Natore" required></label>
+      <datalist id="stationList"></datalist>
+      <button type="submit" class="primary">Search sample journeys</button>
+    </form>
+    <div id="journeyResults" class="results" aria-live="polite"></div>
+    <div class="row wrap">
+      <button type="button" id="nearestBtn">Nearest station to me</button>
+      <span id="nearestOut" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="board" aria-labelledby="boardH">
+    <div class="panel-head">
+      <h2 id="boardH">Departures board</h2>
+      <label class="inline">Station
+        <select id="stationSelect"></select>
+      </label>
+      <button type="button" id="favBtn" aria-pressed="false">☆ Favourite</button>
+    </div>
+    <p id="favLine" class="muted"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Sample time</th><th>Service</th><th>To</th><th>ETA</th><th>In</th><th>Status</th><th></th></tr></thead>
+        <tbody id="departureRows"><tr><td colspan="7">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted">Times are invented sample times. “Follow” alerts you in-app (and via browser notification if you allow it) when the delay estimate crosses 10 minutes.</p>
+    <div class="row wrap">
+      <button type="button" id="notifyBtn">Enable browser notifications</button>
+      <button type="button" id="pushBtn">Subscribe to Web Push (test)</button>
+      <span id="notifyState" class="muted" aria-live="polite"></span>
+    </div>
+    <ul id="alerts" class="alerts" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="mapH">
+    <h2 id="mapH">Schematic map <span class="muted">(offline, not to scale — approximate coordinates)</span></h2>
+    <canvas id="map" width="960" height="560" tabindex="0" role="img"
+      aria-label="Schematic map of sample routes around Rajshahi with simulated vehicle positions. Use the departures board for a text alternative."></canvas>
+    <div class="legend">
+      <span><i class="dot train"></i> sample train</span>
+      <span><i class="dot bus"></i> sample bus</span>
+      <span><i class="dot station"></i> station / stop</span>
+      <span class="muted">Tap a vehicle or station to select it.</span>
+    </div>
+    <div id="vehicleDetail" class="detail" aria-live="polite">No vehicle selected. Vehicles move on the simulation clock.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="reportH">
+    <h2 id="reportH">Crowd report — “I’m on this service”</h2>
+    <p class="muted">Reports are fused with the simulation using median/MAD outlier rejection, staleness decay and reporter trust points.
+      Your anonymous reporter id lives only in this browser’s localStorage.</p>
+    <form id="reportForm" class="report-grid">
+      <label>Service <select id="reportTrip" required></select></label>
+      <label>Delay you observe (minutes) <input id="reportDelay" type="number" min="-5" max="180" step="1" value="10" required></label>
+      <label>At / near station <select id="reportStation"></select></label>
+      <label class="check"><input id="reportGeo" type="checkbox"> Attach my location (optional)</label>
+      <button type="submit" class="primary">Submit report</button>
+    </form>
+    <p id="reportOut" aria-live="polite"></p>
+    <p class="muted">Reporter: <code id="reporterId"></code> · trust points: <strong id="trustPoints">0</strong></p>
+  </section>
+
+  <section class="panel" aria-labelledby="sourcedH">
+    <h2 id="sourcedH">Sourced trains — Rajshahi → Dhaka <span class="muted">(secondary-sourced, not simulated)</span></h2>
+    <p class="muted">Unlike everything above (invented sample data + simulation), these scheduled times were
+      cross-checked across multiple timetable sites attributing them to Bangladesh Railway Time Table No. 54
+      (effective 10 March 2025), accessed 2026-12-31. The official timetable was not directly retrievable, so
+      verify on eticket.railway.gov.bd / Rail Sheba before travelling. Sources are listed in the API response
+      (<code>/api/sourced-trains</code>) and <code>docs/DATA_SCHEMA.md</code>.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Train</th><th>Departs Rajshahi</th><th>Arrives Dhaka</th><th>Weekly off day</th></tr></thead>
+      <tbody id="sourcedRows"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="routeH">
+    <h2 id="routeH">Sample routes</h2>
+    <div id="routeList" class="results"></div>
+    <div id="routeDetail" class="detail" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Built as a portfolio demo. Sample data only — see the README’s data-honesty section for how real timetable data would replace it, and which official sources to verify against.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
