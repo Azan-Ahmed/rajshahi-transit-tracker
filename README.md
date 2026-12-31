@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Azan-Ahmed/rajshahi-transit-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/rajshahi-transit-tracker/actions/workflows/ci.yml)
 
-**Live demo:** _deploying — link coming soon_
+**Live demo:** https://rajshahi-transit-tracker.onrender.com _(free tier — first load may take ~50s to wake)_
 
 A commuter transit tracker for the Rajshahi area (Rajshahi, Rajshahi
 University, Katakhali, Puthia, Natore, Ishwardi, Chapainawabganj, Naogaon…):
