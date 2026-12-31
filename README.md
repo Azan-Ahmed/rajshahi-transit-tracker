@@ -1,5 +1,9 @@
 # Rajshahi Transit Tracker
 
+[![CI](https://github.com/Azan-Ahmed/rajshahi-transit-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/rajshahi-transit-tracker/actions/workflows/ci.yml)
+
+**Live demo:** _deploying — link coming soon_
+
 A commuter transit tracker for the Rajshahi area (Rajshahi, Rajshahi
 University, Katakhali, Puthia, Natore, Ishwardi, Chapainawabganj, Naogaon…):
 departures board, journey search, a live schematic map, and crowdsourced
@@ -16,8 +20,7 @@ delay reports fused into ETA estimates.
 
 Built by **Tafsirul Ahmed Azan** (RUET CSE) as a portfolio project.
 
-![Screenshot placeholder — departures board + schematic map](docs/screenshot-placeholder.png)
-<!-- TODO: add a real screenshot/GIF of the running app here. -->
+![Transit Tracker: sample-data banner, Rajshahi to Natore sample journey results, and the departures board](docs/screenshot.png)
 
 ## Why
 
@@ -118,6 +121,12 @@ npm test                    # 35 tests: geo, schedule, reports, simulation, HTTP
 Configuration via environment (see `.env.example`): `PORT`, `SIM_START_MIN`
 (demo-clock start, minutes since midnight), `SIM_SPEED` (1 = real time),
 `SIM_SEED`.
+
+Deploy: `render.yaml` describes a Render free web service
+(`node src/server.js`, health check `/api/health`, `PORT` injected by
+Render; demo-clock defaults set, optional VAPID keys `sync: false` and
+unset by default). Reports, trust, push subscriptions and the demo clock
+are in-memory, so they reset when a free instance sleeps or restarts.
 
 Try the API:
 

@@ -1,0 +1,33 @@
+# Render free-tier web service (zero dependencies; sample data + simulation,
+# no keys needed). Render injects PORT automatically.
+# Caveats: crowd reports, trust points, push subscriptions and the demo
+# clock all live in server memory, so they reset whenever the free instance
+# sleeps (after inactivity) or restarts, and the first request after sleep
+# is slow while it wakes. That is fine for this labelled demo; production
+# persistence is sketched in docs/PRODUCTION.md.
+services:
+  - type: web
+    name: rajshahi-transit-tracker
+    env: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Demo simulation clock (sample time, not real time). See .env.example.
+      - key: SIM_START_MIN
+        value: "480"
+      - key: SIM_SPEED
+        value: "60"
+      - key: SIM_SEED
+        value: "42"
+      # Optional stable Web Push identity. Leave unset and ephemeral VAPID
+      # keys are generated per boot (subscriptions reset on restart anyway).
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
