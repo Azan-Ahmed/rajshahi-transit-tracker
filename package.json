@@ -1,0 +1,14 @@
+{
+  "description": "Demo transit tracker for the Rajshahi area: sample timetable, simulated live positions, crowdsourced delay reports with outlier rejection. Zero dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "rajshahi-transit-tracker",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/geo.test.js test/schedule.test.js test/reports.test.js test/simulation.test.js test/server.test.js test/push.test.js test/sw.test.js"
+  },
+  "version": "0.1.0"
+}

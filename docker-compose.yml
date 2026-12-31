@@ -1,0 +1,18 @@
+# PRODUCTION PATH ONLY — not required, and not run, for the zero-dependency demo
+# (this build environment has no Docker). It sketches where reports, trust
+# scores and station geometry would live at scale: Postgres + PostGIS for
+# spatial queries (ST_DWithin nearest-station, route polylines), replacing the
+# in-memory ReportStore and haversine helpers. See docs/PRODUCTION.md.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: transit
+      POSTGRES_PASSWORD: transit # change before any real deployment
+      POSTGRES_DB: transit
+    ports:
+      - "5432:5432"
+    volumes:
+      - transit-db:/var/lib/postgresql/data
+volumes:
+  transit-db:
