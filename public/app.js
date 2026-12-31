@@ -167,11 +167,26 @@ function drawMap() {
     ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.font = '600 13px system-ui, sans-serif';
+  // Label offsets for the tight Rajshahi cluster, where right-hand labels
+  // would otherwise overlap each other; [dx, dy, textAlign].
+  const labelOffsets = {
+    rajshahi: [-8, 24, 'right'],
+    'rajshahi-university': [2, -14, 'center'],
+    katakhali: [4, 22, 'center'],
+    sardah: [0, 22, 'center'],
+    godagari: [-4, 22, 'center'],
+  };
   for (const s of state.stations) {
     const p = project(s.lat, s.lng);
     ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
     ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#17231d'; ctx.stroke();
-    ctx.fillStyle = '#17231d'; ctx.fillText(s.name, p.x + 10, p.y + 4);
+    const [dx, dy, align] = labelOffsets[s.id] || [10, 4, 'left'];
+    ctx.textAlign = align;
+    // Halo so route lines don't strike through label text.
+    ctx.lineWidth = 3; ctx.strokeStyle = '#fdf8ea';
+    ctx.strokeText(s.name, p.x + dx, p.y + dy);
+    ctx.fillStyle = '#17231d'; ctx.fillText(s.name, p.x + dx, p.y + dy);
+    ctx.textAlign = 'left';
   }
   for (const v of state.vehicles) {
     const p = project(v.lat, v.lng);
