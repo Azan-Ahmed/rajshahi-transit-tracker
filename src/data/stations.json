@@ -1,0 +1,181 @@
+{
+  "_notice": "SAMPLE / DEMO DATA for routes/times. Place names are real Rajshahi-area places. Coordinates: rajshahi, ishwardi, chapainawabganj and natore are sourced station coordinates (see coordSource per station, accessed 2026-12-31); all other coordinates are approximate (town-area level). Replace/verify before any real use — see docs/DATA_SCHEMA.md.",
+  "stations": [
+    {
+      "aliases": [
+        "Rajshahi Station",
+        "Rajshahi Railway Station"
+      ],
+      "coordNote": "sourced station coordinates (Wikipedia station page, accessed 2026-12-31); other stations remain approximate",
+      "id": "rajshahi",
+      "lat": 24.374719,
+      "lng": 88.60478,
+      "modes": [
+        "train",
+        "bus"
+      ],
+      "name": "Rajshahi",
+      "coordSource": "https://en.wikipedia.org/wiki/Rajshahi_railway_station"
+    },
+    {
+      "aliases": [
+        "RU",
+        "University"
+      ],
+      "coordNote": "approximate",
+      "id": "rajshahi-university",
+      "lat": 24.3675,
+      "lng": 88.6375,
+      "modes": [
+        "bus"
+      ],
+      "name": "Rajshahi University"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "katakhali",
+      "lat": 24.355,
+      "lng": 88.69,
+      "modes": [
+        "bus"
+      ],
+      "name": "Katakhali"
+    },
+    {
+      "aliases": [
+        "Sarda"
+      ],
+      "coordNote": "approximate",
+      "id": "sardah",
+      "lat": 24.272,
+      "lng": 88.766,
+      "modes": [
+        "train",
+        "bus"
+      ],
+      "name": "Sardah"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "bagha",
+      "lat": 24.191,
+      "lng": 88.841,
+      "modes": [
+        "bus"
+      ],
+      "name": "Bagha"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "puthia",
+      "lat": 24.362,
+      "lng": 88.841,
+      "modes": [
+        "bus"
+      ],
+      "name": "Puthia"
+    },
+    {
+      "aliases": [],
+      "coordNote": "sourced station coordinates (Wikipedia station page, accessed 2026-12-31); other stations remain approximate",
+      "id": "natore",
+      "lat": 24.4108131,
+      "lng": 88.9665897,
+      "modes": [
+        "train",
+        "bus"
+      ],
+      "name": "Natore",
+      "coordSource": "https://en.wikipedia.org/wiki/Natore_railway_station"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "abdulpur",
+      "lat": 24.255,
+      "lng": 89.021,
+      "modes": [
+        "train"
+      ],
+      "name": "Abdulpur"
+    },
+    {
+      "aliases": [
+        "Ishurdi"
+      ],
+      "coordNote": "sourced station coordinates (Wikipedia station page, accessed 2026-12-31); other stations remain approximate",
+      "id": "ishwardi",
+      "lat": 24.1295,
+      "lng": 89.0629,
+      "modes": [
+        "train",
+        "bus"
+      ],
+      "name": "Ishwardi",
+      "coordSource": "https://en.wikipedia.org/wiki/Ishwardi_Junction_railway_station"
+    },
+    {
+      "aliases": [
+        "Chapai",
+        "Nawabganj"
+      ],
+      "coordNote": "sourced station coordinates (Wikipedia station page, accessed 2026-12-31); other stations remain approximate",
+      "id": "chapainawabganj",
+      "lat": 24.59902,
+      "lng": 88.279992,
+      "modes": [
+        "train",
+        "bus"
+      ],
+      "name": "Chapainawabganj",
+      "coordSource": "https://en.wikipedia.org/wiki/Chapainawabganj_railway_station"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "godagari",
+      "lat": 24.466,
+      "lng": 88.336,
+      "modes": [
+        "bus"
+      ],
+      "name": "Godagari"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "naogaon",
+      "lat": 24.834,
+      "lng": 88.944,
+      "modes": [
+        "bus"
+      ],
+      "name": "Naogaon"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "mohanpur",
+      "lat": 24.576,
+      "lng": 88.678,
+      "modes": [
+        "bus"
+      ],
+      "name": "Mohanpur"
+    },
+    {
+      "aliases": [],
+      "coordNote": "approximate",
+      "id": "tanore",
+      "lat": 24.618,
+      "lng": 88.549,
+      "modes": [
+        "bus"
+      ],
+      "name": "Tanore"
+    }
+  ]
+}
